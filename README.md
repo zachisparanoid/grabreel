@@ -41,6 +41,11 @@ Other platforms (TikTok, X, YouTube, Facebook) download without any sign-in.
 
 ## Build
 
+GrabReel 2.0 uses the Android application ID `io.github.zachisparanoid.grabreel`.
+If you installed an earlier build with a different ID, Android keeps both
+apps installed. Sign in to Instagram again in the new app if needed.
+Files already saved in **Downloads** stay in place.
+
 Requires JDK 17 and the Android SDK (`platform-tools`, `platforms;android-34`,
 `build-tools;34.0.0`). `local.properties` points `sdk.dir` at the SDK.
 
@@ -66,6 +71,10 @@ phone's ADB-over-TCP endpoint.
    ```bash
    ./push.sh 192.168.1.50:37000
    ```
+
+To check which GrabReel packages are installed on the connected phone, run
+`adb shell pm list packages --user current grabreel`. Look for
+`package:io.github.zachisparanoid.grabreel`.
 
 ## Scope
 
